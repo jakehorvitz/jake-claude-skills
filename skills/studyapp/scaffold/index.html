@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODO(studyapp): Class name — Study</title>
+<link rel="stylesheet" href="styles.css">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="brand">
+    <!-- TODO(studyapp): class name + subtitle -->
+    <div class="brand-title">TODO(studyapp): Class</div>
+    <div class="brand-sub">AI Study Tutor</div>
+  </div>
+
+  <nav id="nav">
+    <!-- TODO(studyapp): generated nav links for topics/modes go here -->
+    <!-- e.g. <a class="nav-link" data-page="home">🏠 Home</a> -->
+    <a class="nav-link" data-page="upload">➕ Add materials</a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <button id="openTutor" class="tutor-btn">🤖 Ask the AI tutor</button>
+  </div>
+</aside>
+
+<main id="main">
+  <div id="page"></div>
+</main>
+
+<!-- AI Tutor slide-over panel -->
+<div id="tutorPanel" class="tutor-panel hidden">
+  <div class="tutor-head">
+    <div>
+      <div class="tutor-title">🤖 AI Tutor</div>
+      <div class="tutor-sub">Knows your whole course. Ask anything.</div>
+    </div>
+    <button id="closeTutor" class="x-btn" title="Close">×</button>
+  </div>
+  <div id="tutorMessages" class="tutor-msgs"></div>
+  <div id="tutorChips" class="tutor-chips"></div>
+  <form id="tutorForm" class="tutor-form">
+    <textarea id="tutorInput" placeholder="Ask anything about the course…" rows="2"></textarea>
+    <button type="submit" id="tutorSend">Send</button>
+  </form>
+  <div class="tutor-foot">
+    <button id="resetKey" class="link-btn">Reset API key</button>
+    <button id="clearChat" class="link-btn">Clear chat</button>
+    <span class="tutor-model">claude-opus-4-8</span>
+  </div>
+</div>
+
+<!-- API key setup modal -->
+<div id="keyModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>One-time setup: Anthropic API key</h2>
+    <p>To use the AI tutor, paste your Anthropic API key. It's stored only in your browser (localStorage) and sent directly to Anthropic — never to anyone else.</p>
+    <p>Your key from <code>~/Desktop/Personal Jarvis/.env</code> should work. It starts with <code>sk-ant-</code>.</p>
+    <input id="keyInput" type="password" placeholder="sk-ant-..." autocomplete="off">
+    <div class="modal-actions">
+      <button id="saveKey" class="primary">Save key</button>
+      <button id="cancelKey" class="ghost">Cancel</button>
+    </div>
+    <div id="keyError" class="key-error"></div>
+  </div>
+</div>
+
+<!-- CONTENT must exist before upload.js (which assigns CONTENT["upload"] at load time). -->
+<script>window.CONTENT = window.CONTENT || {};</script>
+<!-- TODO(studyapp): generated content module scripts (one per topic/mode) -->
+<script src="upload.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
